@@ -465,9 +465,6 @@ window.addEventListener("pageshow", () => {
   keepAwake();
 });
 
-if (navigator.standalone || window.matchMedia("(display-mode: standalone)").matches) {
-  document.body.classList.add("home-screen");
-}
 updateControls();
 setImmersive(clockOnly, false);
 resize();

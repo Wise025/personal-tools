@@ -14,6 +14,7 @@ body {
   min-height: 100dvh;
   display: grid;
   grid-template-rows: auto 1fr auto;
+  position: relative;
   isolation: isolate;
   -webkit-tap-highlight-color: transparent;
 }
@@ -31,7 +32,6 @@ body::before {
 
 body.no-backdrop { background: #000; }
 .no-backdrop::before { display: none; }
-.no-backdrop .clock { transform: translateY(5%); }
 
 .header {
   width: 100%;
@@ -100,8 +100,12 @@ h1 span {
   padding: 8px 16px;
 }
 .clock {
-  position: relative;
+  position: absolute;
+  top: 50%;
+  left: 50%;
   width: min(86vw, 1100px, 210dvh);
+  /* The lit cathodes sit around y=143 in the 410-unit canvas. */
+  transform: translate(-50%, -34.88%);
 }
 #clock-face { display: block; width: 100%; height: auto; aspect-ratio: 100 / 41; }
 .time-accessible {
@@ -270,7 +274,7 @@ body.immersive { grid-template-rows: 1fr; }
 @media (max-width: 650px) {
   .header { padding: max(21px, env(safe-area-inset-top)) 17px 0; }
   .stage { padding-inline: 5px; }
-  .clock { width: min(100%, 210dvh); }
+  .clock { width: min(calc(100% - 10px), 210dvh); }
   .footer { padding-bottom: max(21px, env(safe-area-inset-bottom)); }
   .controls { gap: 2px; }
   .controls button { gap: 5px; padding-inline: 8px; }
@@ -283,15 +287,4 @@ body.immersive { grid-template-rows: 1fr; }
   .header { padding-top: max(10px, env(safe-area-inset-top)); }
   .footer { padding-bottom: max(9px, env(safe-area-inset-bottom)); }
   .clock { width: min(93vw, calc((100dvh - 122px) * 2.439)); }
-}
-
-@media (orientation: landscape) {
-  body.home-screen { position: relative; }
-  .home-screen .clock {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    /* Center the tubes and base (canvas y=9–312 of 410). */
-    transform: translate(-50%, -39.15%);
-  }
 }

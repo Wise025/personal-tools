@@ -1,0 +1,14 @@
+{
+  "name": "Nixie — 탁상시계",
+  "short_name": "Nixie",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "ko",
+  "background_color": "#050407",
+  "theme_color": "#050407",
+  "icons": [
+    { "src": "assets/icon.png", "sizes": "192x192", "type": "image/png" }
+  ]
+}
